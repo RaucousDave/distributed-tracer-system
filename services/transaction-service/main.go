@@ -48,19 +48,26 @@ func (s *server) ExecuteTransfer(ctx context.Context, req *pb.TransactionRequest
 	utils.EmitSpan(span)
 	client := pb.NewNotificationServiceClient(conn)
 
-	notifReq := &pb.NotificationRequest{
+	notifReqForReceiver := &pb.NotificationRequest{
 		UserId:       req.ToUserId,
 		TraceId:      req.TraceId,
 		ParentSpanId: mySpanId,
 	}
 
-	notifRes, err := client.SendAlert(context.Background(), notifReq)
+	notifReqForSender := &pb.NotificationRequest{
+		UserId:       req.FromUserId,
+		TraceId:      req.TraceId,
+		ParentSpanId: req.ParentSpanId,
+	}
+
+	notifRes, err := client.SendAlert(context.Background(), notifReqForReceiver)
+	resp, err := client.SendAlert(context.Background(), notifReqForSender)
 
 	if err != nil {
 		log.Printf("Error calling send alert function %v ", err)
 	}
 
-	log.Printf("Notification service replied %v", notifRes)
+	log.Printf("Notification service replied %v and %v", notifRes, resp)
 
 	return &pb.TransactionResponse{
 		TransferSuccessful: true,
