@@ -11,6 +11,6 @@ FROM alpine:latest
 WORKDIR /app
 COPY --from=builder /app/transaction-service .
 
-EXPOSE 3121
+EXPOSE 50052
 
 CMD [ "./transaction-service" ]

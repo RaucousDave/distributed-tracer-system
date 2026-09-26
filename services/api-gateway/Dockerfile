@@ -12,5 +12,5 @@ FROM alpine:latest
 WORKDIR /app
 COPY --from=builder /app/api-gateway .
 
-EXPOSE 4175
+EXPOSE 3001
 CMD [ "./api-gateway" ]

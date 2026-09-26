@@ -1,0 +1,11 @@
+go 1.26.2
+
+use (
+	./account-service
+	./api-gateway
+	./auth-service
+	./github.com/RaucousDave/tracing/proto
+	./notification-service
+	./transaction-service
+	./utils
+)

@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+
+option go_package = "github.com/RaucousDave/tracing/proto";
+
+package banking;
+
+service AuthService{
+    rpc VerifyUser(AuthRequest) returns (AuthResponse);
+}
+
+message AuthRequest{
+    string user_id = 1;
+    string trace_id = 2;
+    string parent_span_id = 3;
+}
+
+message AuthResponse{
+    bool authenticated = 1;
+    string error_message = 2;
+}
+
+service AccountService{
+    rpc CheckBalance(AccountRequest) returns (AccountResponse);
+}
+
+message AccountRequest{
+    string user_id = 1;
+    string trace_id = 2;
+    string parent_span_id = 3;
+}
+
+message AccountResponse{
+    int32 account_balance = 1;
+    string error_message = 2;
+}
+
+service TransactionService {
+    rpc ExecuteTransfer(TransactionRequest) returns (TransactionResponse);
+}
+
+message TransactionRequest{
+    string from_user_id = 1;
+    int32 amount = 2;
+    string trace_id = 3;
+    string parent_span_id = 4;
+    string to_user_id = 5;
+}
+
+message TransactionResponse{
+    bool transfer_successful = 1;
+    string error_message = 2;
+}
+
+service NotificationService {
+    rpc SendAlert(NotificationRequest) returns (NotificationResponse);
+}
+
+message NotificationRequest{
+    string user_id = 1;
+    string trace_id = 2;
+    string parent_span_id = 3;
+}
+
+message NotificationResponse {
+    string notification_message  = 1;
+    string error_message = 2;
+}

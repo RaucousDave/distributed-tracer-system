@@ -12,6 +12,6 @@ FROM alpine:latest
 WORKDIR /app
 
 COPY --from=builder /app/query-api .
-EXPOSE 3030
+EXPOSE 8080
 
 CMD [ "./query-api" ]
