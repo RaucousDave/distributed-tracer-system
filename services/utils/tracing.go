@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math/rand/v2"
 	"net/http"
+	"os"
 	"time"
 )
 
@@ -20,7 +21,7 @@ const (
 type Span struct {
 	SpanId        string    `json:"span_id"`
 	TraceId       string    `json:"trace_id"`
-	ParentSpanId  string    `json:"parent_span_id"`
+	ParentSpanId  *string   `json:"parent_span_id"`
 	ServiceName   string    `json:"service_name"`
 	OperationName string    `json:"operation_name"`
 	StartTime     time.Time `json:"start_time"`
@@ -29,7 +30,7 @@ type Span struct {
 	Status        Status    `json:"status"`
 	ErrorMessage  string    `json:"error_message"`
 	HttpMethod    string    `json:"http_method"`
-	HttpStatus    Status    `json:"http_status"`
+	HttpStatus    int32     `json:"http_status"`
 }
 
 func GenerateId() string {
@@ -44,7 +45,12 @@ func EmitSpan(span Span) {
 			return
 		}
 
-		resp, err := http.Post("http://collector/4173", "application/json", bytes.NewBuffer(jsonData))
+		collectorURL := os.Getenv("COLLECTOR_URL")
+		if collectorURL == "" {
+			collectorURL = "http://localhost:4317/api/v1/collect"
+		}
+
+		resp, err := http.Post(collectorURL, "application/json", bytes.NewBuffer(jsonData))
 
 		if err != nil {
 			fmt.Println("Failed to send span to collector ", err)

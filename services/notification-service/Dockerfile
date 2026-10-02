@@ -1,15 +1,18 @@
-FROM golang1:22-alpine AS builder
+# Build context is ./services (see docker-compose.yml), so the go.work
+# workspace (utils, proto) is available during the build.
+FROM golang:1.26-alpine AS builder
 
-COPY go.mod go.sum
-RUN go mod download
-
+WORKDIR /src
 COPY . .
-RUN go build -o notification-service
+
+WORKDIR /src/notification-service
+RUN go mod download
+RUN go build -o /app/notification-service .
 
 FROM alpine:latest
 
 WORKDIR /app
 COPY --from=builder /app/notification-service .
 
-EXPOSE 4215
+EXPOSE 50051
 CMD [ "./notification-service" ]
