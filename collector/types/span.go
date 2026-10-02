@@ -13,7 +13,7 @@ const (
 type CreateSpanDto struct {
 	SpanId        string    `json:"span_id"`
 	TraceId       string    `json:"trace_id"`
-	ParentSpanId  string    `json:"parent_span_id"`
+	ParentSpanId  *string   `json:"parent_span_id"`
 	ServiceName   string    `json:"service_name"`
 	OperationName string    `json:"operation_name"`
 	StartTime     time.Time `json:"start_time"`

@@ -17,7 +17,7 @@ func DbConnect() *pgxpool.Pool {
 
 	if err != nil {
 		log.Print("ENV variable failed to load")
-	}	
+	}
 	dbUrl := os.Getenv("DATABASE_URL")
 	log.Print("Database url: ", dbUrl)
 	db, err := pgxpool.New(context.Background(), dbUrl)
