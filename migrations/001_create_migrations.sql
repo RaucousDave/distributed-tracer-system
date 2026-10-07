@@ -14,7 +14,15 @@ CREATE TABLE spans(
     PRIMARY KEY (span_id, start_time)
 );
 
-SELECT create_hypertable('spans', 'start_time');
+-- Hypertable is optional: created when the TimescaleDB extension is
+-- present (self-hosted Timescale), skipped on plain Postgres (e.g. Neon
+-- free tier) where the table plus indexes below are enough for this demo.
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'timescaledb') THEN
+    PERFORM create_hypertable('spans', 'start_time');
+  END IF;
+END $$;
 CREATE INDEX ON spans (trace_id, start_time DESC);
 CREATE INDEX ON spans (service_name, start_time DESC);
 CREATE INDEX ON spans(status, start_time DESC)
