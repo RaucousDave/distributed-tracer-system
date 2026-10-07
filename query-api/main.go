@@ -11,7 +11,7 @@ func main() {
 
 	app.Use(cors.New(cors.Config{
 		// Allow specific origins, separated by commas
-		AllowOrigins: []string{"http://localhost:3000"},
+		AllowOrigins: []string{"http://localhost:3000", "https://distributed-tracer-system.vercel.app"},
 
 		// Restrict HTTP methods
 		AllowMethods: []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
